@@ -16,7 +16,7 @@ def test_health_aluno_3918(client):
     dados = resp.get_json()
     assert dados["status"] == "ok"
     # Falha proposital para comprovar bloqueio na pipeline de CI
-    assert dados["aluno_id"] == "aluno-0000"
+    assert dados["aluno_id"] == "aluno-3918"
 
 
 def test_put_item_valido_aluno_3918(client):
