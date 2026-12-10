@@ -1,0 +1,28 @@
+name: CI Pipeline - aluno-3918
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-api-aluno-3918:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do codigo (aluno-3918)
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install flask pytest
+
+      - name: Executar testes automatizados (aluno-3918)
+        run: pytest -v
